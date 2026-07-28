@@ -1,383 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="description" content="Join the first 25 Unity 1 Pioneer Companies." />
-  <title>Unity 1 Pioneer Companies</title>
-  <style>
-    :root{
-      --ink:#111827;
-      --muted:#667085;
-      --paper:#f6f1e8;
-      --paper2:#fffdf8;
-      --blue:#0a63ff;
-      --blue-dark:#073e9d;
-      --gold:#d4af37;
-      --gold-soft:#f7e7a8;
-      --line:#d8d0c3;
-      --white:#fff;
-      --shadow:0 26px 80px rgba(37,27,13,.18);
-    }
-
-    *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}
-    body{
-      color:var(--ink);
-      background:
-        radial-gradient(circle at 14% 12%,rgba(255,255,255,.95),transparent 28%),
-        radial-gradient(circle at 87% 10%,rgba(10,99,255,.08),transparent 28%),
-        linear-gradient(135deg,var(--paper),#efe7da 58%,#e7dfd4);
-      overflow-x:hidden;
-    }
-
-    .screen{
-      min-height:100svh;
-      display:grid;
-      place-items:center;
-      padding:18px;
-    }
-
-    .card{
-      position:relative;
-      width:min(1180px,100%);
-      min-height:min(760px,calc(100svh - 36px));
-      display:grid;
-      grid-template-columns:1.08fr .92fr;
-      overflow:hidden;
-      border:1px solid rgba(171,157,138,.55);
-      border-radius:30px;
-      background:rgba(255,255,255,.9);
-      box-shadow:var(--shadow);
-      backdrop-filter:blur(10px);
-    }
-
-    .left{
-      position:relative;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      padding:56px 58px;
-      background:
-        linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.78)),
-        repeating-linear-gradient(0deg,transparent 0 31px,rgba(96,72,38,.035) 31px 32px);
-    }
-
-    .left:after{
-      content:"";
-      position:absolute;
-      top:0;right:0;bottom:0;
-      width:1px;
-      background:linear-gradient(180deg,transparent,var(--line),transparent);
-    }
-
-    .eyebrow{
-      display:inline-flex;
-      align-items:center;
-      gap:10px;
-      width:max-content;
-      margin-bottom:24px;
-      color:var(--blue-dark);
-      font-size:.74rem;
-      font-weight:900;
-      letter-spacing:.14em;
-      text-transform:uppercase;
-    }
-
-    .eyebrow:before{
-      content:"";
-      width:34px;
-      height:2px;
-      background:var(--gold);
-    }
-
-    h1{
-      margin:0;
-      max-width:650px;
-      font-family:Georgia,"Times New Roman",serif;
-      font-size:clamp(3rem,6.2vw,6rem);
-      line-height:.92;
-      letter-spacing:-.05em;
-      font-weight:700;
-    }
-
-    h1 span{color:var(--blue)}
-
-    .lead{
-      margin:26px 0 0;
-      max-width:640px;
-      color:#3f4b5b;
-      font-family:Georgia,"Times New Roman",serif;
-      font-size:clamp(1.1rem,1.9vw,1.45rem);
-      line-height:1.6;
-    }
-
-    .lead strong{color:#111827}
-
-    .founder{
-      display:flex;
-      align-items:center;
-      gap:14px;
-      margin-top:34px;
-      padding-top:26px;
-      border-top:1px solid var(--line);
-    }
-
-    .avatar{
-      display:grid;
-      width:56px;
-      height:56px;
-      flex:0 0 56px;
-      place-items:center;
-      border-radius:50%;
-      color:#fff;
-      background:linear-gradient(135deg,#18385f,var(--blue));
-      box-shadow:0 10px 26px rgba(10,99,255,.22);
-      font-family:Georgia,"Times New Roman",serif;
-      font-size:1.18rem;
-      font-weight:700;
-    }
-
-    .founder strong{display:block;font-size:1rem}
-    .founder span{display:block;margin-top:4px;color:var(--muted);font-size:.82rem}
-
-    .right{
-      position:relative;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:44px;
-      color:#fff;
-      background:
-        radial-gradient(circle at 85% 0%,rgba(255,255,255,.18),transparent 28%),
-        linear-gradient(145deg,#081526 0%,#0a2a5f 52%,#0a63ff 100%);
-    }
-
-    .right:before{
-      content:"25";
-      position:absolute;
-      right:-18px;
-      bottom:-56px;
-      color:rgba(255,255,255,.055);
-      font-family:Georgia,"Times New Roman",serif;
-      font-size:18rem;
-      font-weight:700;
-      line-height:1;
-    }
-
-    .invite{
-      position:relative;
-      z-index:1;
-      width:min(430px,100%);
-      padding:30px;
-      border:1px solid rgba(255,255,255,.22);
-      border-radius:22px;
-      background:rgba(255,255,255,.10);
-      box-shadow:0 18px 48px rgba(0,0,0,.2);
-      backdrop-filter:blur(14px);
-    }
-
-    .badge{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:8px 12px;
-      border:1px solid rgba(255,255,255,.28);
-      border-radius:999px;
-      background:rgba(255,255,255,.09);
-      color:#f9e6a0;
-      font-size:.68rem;
-      font-weight:900;
-      letter-spacing:.1em;
-      text-transform:uppercase;
-    }
-
-    .invite h2{
-      margin:20px 0 10px;
-      font-family:Georgia,"Times New Roman",serif;
-      font-size:clamp(2rem,4vw,3.3rem);
-      line-height:1.02;
-      letter-spacing:-.035em;
-    }
-
-    .invite p{
-      margin:0;
-      color:#d9e7fb;
-      line-height:1.6;
-      font-size:.96rem;
-    }
-
-    .offer{
-      display:grid;
-      gap:10px;
-      margin:22px 0;
-    }
-
-    .offer div{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      min-height:44px;
-      padding:10px 12px;
-      border:1px solid rgba(255,255,255,.14);
-      border-radius:11px;
-      background:rgba(255,255,255,.07);
-      color:#fff;
-      font-size:.88rem;
-      font-weight:700;
-    }
-
-    .offer b{
-      color:#f5d66d;
-      font-size:1rem;
-    }
-
-    .cta{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      min-height:56px;
-      padding:14px 18px;
-      border-radius:12px;
-      background:linear-gradient(135deg,#f5d66d,var(--gold));
-      color:#1c2635;
-      text-decoration:none;
-      font-weight:900;
-      box-shadow:0 14px 28px rgba(212,175,55,.26);
-      transition:transform .18s ease,box-shadow .18s ease;
-    }
-
-    .cta:hover{
-      transform:translateY(-2px);
-      box-shadow:0 18px 34px rgba(212,175,55,.32);
-    }
-
-
-    .demo-button{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      min-height:56px;
-      margin:0 0 12px;
-      padding:14px 18px;
-      border-radius:12px;
-      background:linear-gradient(135deg,#2b8cff,#0a63ff);
-      color:#fff;
-      text-decoration:none;
-      font-weight:900;
-      box-shadow:0 14px 28px rgba(10,99,255,.28);
-      transition:transform .18s ease,box-shadow .18s ease;
-    }
-
-    .demo-button:hover{
-      transform:translateY(-2px);
-      box-shadow:0 18px 34px rgba(10,99,255,.36);
-    }
-
-    .demo{
-      display:block;
-      margin-top:13px;
-      color:#dce9fb;
-      text-align:center;
-      font-size:.82rem;
-      font-weight:700;
-      text-decoration:none;
-    }
-
-    .demo:hover{color:#fff;text-decoration:underline}
-
-    .fine{
-      margin-top:16px !important;
-      color:#b8c9e2 !important;
-      font-size:.76rem !important;
-      text-align:center;
-    }
-
-    @media(max-width:860px){
-      .screen{padding:0}
-      .card{
-        min-height:100svh;
-        grid-template-columns:1fr;
-        border-radius:0;
-      }
-      .left{
-        padding:38px 24px 28px;
-      }
-      .left:after{display:none}
-      .right{
-        padding:28px 20px 34px;
-      }
-      .founder{margin-top:26px}
-      h1{font-size:clamp(2.75rem,13vw,4.7rem)}
-      .lead{font-size:1.08rem}
-      .invite{padding:24px}
-    }
-
-    @media(max-height:760px) and (min-width:861px){
-      .card{min-height:calc(100svh - 24px)}
-      .left{padding:38px 46px}
-      .right{padding:30px}
-      h1{font-size:clamp(3rem,5.4vw,5.1rem)}
-      .lead{font-size:1.08rem;line-height:1.5;margin-top:20px}
-      .founder{margin-top:24px;padding-top:20px}
-      .invite{padding:24px}
-      .offer{margin:18px 0}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unity 1 Partner Program</title>
+<style>
+:root{--ink:#111827;--muted:#667085;--paper:#f6f1e8;--blue:#0a63ff;--red:#e53935;--red-dark:#a81612;--gold:#d4af37;--line:#d8d0c3;--shadow:0 26px 80px rgba(37,27,13,.18)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}body{color:var(--ink);background:radial-gradient(circle at 14% 12%,rgba(255,255,255,.95),transparent 28%),radial-gradient(circle at 87% 10%,rgba(229,57,53,.10),transparent 30%),linear-gradient(135deg,var(--paper),#efe7da 58%,#e7dfd4);overflow-x:hidden}
+button,a{font:inherit}.screen{min-height:100svh;display:grid;place-items:center;padding:18px}.card{position:relative;width:min(1180px,100%);min-height:min(760px,calc(100svh - 36px));display:grid;grid-template-columns:1.08fr .92fr;overflow:hidden;border:1px solid rgba(171,157,138,.55);border-radius:30px;background:rgba(255,255,255,.9);box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.left{position:relative;display:flex;flex-direction:column;justify-content:center;padding:56px 58px;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.78)),repeating-linear-gradient(0deg,transparent 0 31px,rgba(96,72,38,.035) 31px 32px)}.left:after{content:"";position:absolute;top:0;right:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--line),transparent)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;width:max-content;margin-bottom:24px;color:var(--red-dark);font-size:.74rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.eyebrow:before{content:"";width:34px;height:2px;background:var(--red)}
+h1{margin:0;max-width:650px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(3rem,6.2vw,6rem);line-height:.92;letter-spacing:-.05em;font-weight:700}h1 span{color:var(--red)}
+.lead{margin:26px 0 0;max-width:640px;color:#3f4b5b;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.1rem,1.9vw,1.45rem);line-height:1.6}.lead strong{color:#111827}
+.founder{display:flex;align-items:center;gap:14px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}.avatar{display:grid;width:56px;height:56px;flex:0 0 56px;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(135deg,#5b1816,var(--red));box-shadow:0 10px 26px rgba(229,57,53,.24);font-family:Georgia,"Times New Roman",serif;font-size:1.18rem;font-weight:700}.founder strong{display:block;font-size:1rem}.founder span{display:block;margin-top:4px;color:var(--muted);font-size:.82rem}
+.right{position:relative;display:flex;align-items:center;justify-content:center;padding:44px;color:#fff;background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.16),transparent 28%),linear-gradient(145deg,#210b0b 0%,#6f1815 50%,#e53935 100%)}.right:before{content:"$25";position:absolute;right:-16px;bottom:-48px;color:rgba(255,255,255,.055);font-family:Georgia,"Times New Roman",serif;font-size:13rem;font-weight:700;line-height:1}
+.invite{position:relative;z-index:1;width:min(440px,100%);padding:30px;border:1px solid rgba(255,255,255,.22);border-radius:22px;background:rgba(255,255,255,.10);box-shadow:0 18px 48px rgba(0,0,0,.22);backdrop-filter:blur(14px)}.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.09);color:#ffe4de;font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.invite h2{margin:20px 0 10px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,4vw,3.3rem);line-height:1.02;letter-spacing:-.035em}.invite p{margin:0;color:#ffe7e3;line-height:1.6;font-size:.96rem}.offer{display:grid;gap:10px;margin:22px 0}.offer div{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:rgba(255,255,255,.07);color:#fff;font-size:.88rem;font-weight:700}.offer b{color:#ffd1c8;font-size:1rem}
+.demo-button,.join-button,.details-button{display:flex;align-items:center;justify-content:center;min-height:56px;padding:14px 18px;border-radius:12px;text-decoration:none;font-weight:900;transition:transform .18s ease,box-shadow .18s ease}.demo-button{margin-bottom:12px;background:linear-gradient(135deg,#2b8cff,var(--blue));color:#fff;box-shadow:0 14px 28px rgba(10,99,255,.30)}.join-button{background:linear-gradient(135deg,#ffdf82,var(--gold));color:#1c2635;box-shadow:0 14px 28px rgba(212,175,55,.26)}.details-button{width:100%;min-height:44px;margin-top:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}.demo-button:hover,.join-button:hover,.details-button:hover{transform:translateY(-2px)}.fine{margin-top:14px!important;color:#f3c8c2!important;font-size:.74rem!important;text-align:center}
+.modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(12,8,8,.78);backdrop-filter:blur(8px)}.modal.open{display:flex}.modal-card{width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:22px;background:#fff;box-shadow:0 28px 90px rgba(0,0,0,.38)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;color:#fff;background:linear-gradient(135deg,#7d1815,var(--red))}.modal-head h3{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.6rem}.modal-close{width:42px;height:42px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:1.1rem;cursor:pointer}.modal-body{padding:24px;color:#344054}.modal-body p{margin:0 0 18px;line-height:1.65}.steps{display:grid;gap:10px}.step{display:grid;grid-template-columns:34px 1fr;gap:11px;align-items:start;padding:13px;border:1px solid #e1e6ed;border-radius:12px;background:#fafbfc}.step span{display:grid;width:34px;height:34px;place-items:center;border-radius:9px;background:#ffddd9;color:var(--red-dark);font-weight:900}.step b{display:block;margin-bottom:4px;color:#172033}.step small{color:#667085;line-height:1.45}
+@media(max-width:860px){.screen{padding:0}.card{min-height:100svh;grid-template-columns:1fr;border-radius:0}.left{padding:38px 24px 28px}.left:after{display:none}.right{padding:28px 20px 34px}.founder{margin-top:26px}h1{font-size:clamp(2.75rem,13vw,4.7rem)}.lead{font-size:1.08rem}.invite{padding:24px}}
+</style>
 </head>
 <body>
-  <main class="screen">
-    <section class="card">
-      <div class="left">
-        <div class="eyebrow">A personal invitation from Steve Reed</div>
+<main class="screen">
+<section class="card">
+<div class="left">
+<div class="eyebrow">The Unity 1 Partner Program</div>
+<h1>Work today.<br><span>Build wealth for tomorrow.</span></h1>
+<p class="lead">Help small service businesses discover software that can genuinely improve the way they work—and build <strong>recurring monthly income</strong> while you do it.</p>
+<div class="founder"><div class="avatar">SR</div><div><strong>Steve Reed</strong><span>Founder of Unity 1 · Partner with us and grow with us</span></div></div>
+</div>
 
-        <h1>I built this for <span>people like us.</span></h1>
+<div class="right">
+<div class="invite">
+<div class="badge">◆ Recurring Partner Income</div>
+<h2>Sell it once. Earn every month.</h2>
+<p>Partners introduce Unity 1 at $50 per month. After the customer’s free trial, you earn $25 every month for as long as that company remains active.</p>
 
-        <p class="lead">
-          I got tired of spending my day looking for photos, messages, paperwork,
-          addresses, invoices, and answers I knew were somewhere.
-          <strong>So I built one place where everything belongs.</strong>
-        </p>
+<div class="offer">
+<div><b>✓</b> $25 recurring monthly commission</div>
+<div><b>✓</b> Paid while the customer stays active</div>
+<div><b>✓</b> A product that is easy to demonstrate</div>
+<div><b>✓</b> Help businesses while building your future</div>
+</div>
 
-        <div class="founder">
-          <div class="avatar">SR</div>
-          <div>
-            <strong>Steve Reed</strong>
-            <span>Founder of Unity 1 · Built from real service-business experience</span>
-          </div>
-        </div>
-      </div>
+<a class="demo-button" href="https://unity1software-demo.vercel.app/" target="_blank" rel="noopener">Review the Interactive Demo →</a>
+<a class="join-button" href="mailto:ignite2011@live.com?subject=Join%20the%20Unity%201%20Partner%20Program">Join the Partner Program →</a>
+<button class="details-button" id="details-open" type="button" onclick="openPartnerDetails()">See How the Partner Program Works</button>
+<p class="fine">Recurring commissions require an active customer account and are subject to the partner agreement.</p>
+</div>
+</div>
+</section>
+</main>
 
-      <div class="right">
-        <div class="invite">
-          <div class="badge">◆ 25 Pioneer Companies</div>
+<div class="modal" id="details-modal" aria-hidden="true">
+<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="details-title">
+<div class="modal-head"><h3 id="details-title">How the Partner Program Works</h3><button class="modal-close" id="details-close" type="button" aria-label="Close" onclick="closePartnerDetails()">✕</button></div>
+<div class="modal-body">
+<p>This is not a one-time sales commission. It rewards partners who introduce good businesses to Unity 1 and help us grow together.</p>
+<div class="steps">
+<div class="step"><span>1</span><div><b>Show the Demo</b><small>Use the interactive demo to explain how Unity 1 brings the business together.</small></div></div>
+<div class="step"><span>2</span><div><b>Customer Starts the Trial</b><small>The company explores the platform before becoming a paying customer.</small></div></div>
+<div class="step"><span>3</span><div><b>Customer Pays $50/Month</b><small>Once the trial ends and the account becomes active, the monthly subscription begins.</small></div></div>
+<div class="step"><span>4</span><div><b>You Earn $25/Month</b><small>Your recurring commission continues for as long as that customer remains active and eligible.</small></div></div>
+</div>
+</div>
+</div>
+</div>
 
-          <h2>Help shape Unity 1.</h2>
+<script>
+function openPartnerDetails(){
+  var modal = document.getElementById('details-modal');
+  if(!modal) return;
+  modal.classList.add('open');
+  modal.style.display = 'flex';
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+}
 
-          <p>
-            I’m inviting 25 small service businesses to use Unity 1,
-            tell me what works, and help make it even better.
-          </p>
+function closePartnerDetails(){
+  var modal = document.getElementById('details-modal');
+  if(!modal) return;
+  modal.classList.remove('open');
+  modal.style.display = 'none';
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
 
-          <div class="offer">
-            <div><b>✓</b> 12 months free</div>
-            <div><b>✓</b> Every feature included</div>
-            <div><b>✓</b> Direct access to the founder</div>
-            <div><b>✓</b> Then $25/month, locked in for life</div>
-          </div>
+document.addEventListener('DOMContentLoaded', function(){
+  var modal = document.getElementById('details-modal');
+  if(modal){
+    modal.addEventListener('click', function(event){
+      if(event.target === modal) closePartnerDetails();
+    });
+  }
 
-          <a class="demo-button" href="https://unity1software-demo.vercel.app/" target="_blank" rel="noopener">
-            Watch the Interactive Demo →
-          </a>
+  document.addEventListener('keydown', function(event){
+    if(event.key === 'Escape') closePartnerDetails();
+  });
 
-          <a class="cta" href="mailto:ignite2011@live.com?subject=Apply%20to%20be%20a%20Unity%201%20Pioneer%20Company">
-            Apply to Be a Pioneer →
-          </a>
+  var openBtn = document.getElementById('details-open');
+  if(openBtn){
+    openBtn.addEventListener('click', openPartnerDetails);
+  }
 
-          <p class="fine">No contract. No pressure. Just 25 companies helping build something better.</p>
-        </div>
-      </div>
-    </section>
-  </main>
+  var closeBtn = document.getElementById('details-close');
+  if(closeBtn){
+    closeBtn.addEventListener('click', closePartnerDetails);
+  }
+});
+</script>
 </body>
 </html>
